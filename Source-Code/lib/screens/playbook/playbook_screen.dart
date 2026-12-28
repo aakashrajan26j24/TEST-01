@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/constants/app_constants.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_theme.dart';
+import '../../models/checklist_item.dart';
 import '../../models/payment_channel.dart';
 import '../../state/cash_kit_controller.dart';
 import '../../widgets/empty_state.dart';
@@ -23,6 +25,102 @@ enum _PlaybookSection { channels, checklist }
 
 class _PlaybookScreenState extends State<PlaybookScreen> {
   _PlaybookSection _section = _PlaybookSection.channels;
+  DisasterPhase _selectedPhase = DisasterPhase.before;
+
+  Future<void> _showAddChecklistDialog(BuildContext context) async {
+    final TextEditingController titleCtrl = TextEditingController();
+    final TextEditingController detailCtrl = TextEditingController();
+    final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+    DisasterPhase phase = _selectedPhase;
+
+    final ChecklistItem? created = await showDialog<ChecklistItem>(
+      context: context,
+      builder: (dialogContext) => StatefulBuilder(
+        builder: (context, setDialogState) => AlertDialog(
+          title: const Text('Add Checklist Step'),
+          content: SingleChildScrollView(
+            child: Form(
+              key: formKey,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  DropdownButtonFormField<DisasterPhase>(
+                    initialValue: phase,
+                    decoration: const InputDecoration(labelText: 'Phase'),
+                    items: DisasterPhase.values
+                        .map(
+                          (p) => DropdownMenuItem(
+                            value: p,
+                            child: Text(p.label),
+                          ),
+                        )
+                        .toList(),
+                    onChanged: (value) {
+                      if (value != null) {
+                        setDialogState(() => phase = value);
+                      }
+                    },
+                  ),
+                  const SizedBox(height: 12),
+                  TextFormField(
+                    controller: titleCtrl,
+                    textCapitalization: TextCapitalization.sentences,
+                    decoration: const InputDecoration(
+                      labelText: 'Step title',
+                      hintText: 'e.g., Withdraw small bills before storm',
+                    ),
+                    validator: (value) {
+                      if (value == null || value.trim().isEmpty) {
+                        return 'Enter a title for this step';
+                      }
+                      return null;
+                    },
+                  ),
+                  const SizedBox(height: 12),
+                  TextFormField(
+                    controller: detailCtrl,
+                    maxLines: 2,
+                    textCapitalization: TextCapitalization.sentences,
+                    decoration: const InputDecoration(
+                      labelText: 'Details (optional)',
+                      hintText: 'Any reminder or threshold',
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(dialogContext).pop(),
+              child: const Text('Cancel'),
+            ),
+            FilledButton(
+              onPressed: () {
+                if (!formKey.currentState!.validate()) return;
+                Navigator.of(dialogContext).pop(
+                  ChecklistItem(
+                    id: widget.controller.generateId('chk'),
+                    phase: phase,
+                    title: titleCtrl.text.trim(),
+                    detail: detailCtrl.text.trim(),
+                  ),
+                );
+              },
+              child: const Text('Add'),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    titleCtrl.dispose();
+    detailCtrl.dispose();
+
+    if (created != null) {
+      await widget.controller.addChecklistItem(created);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +148,11 @@ class _PlaybookScreenState extends State<PlaybookScreen> {
                   icon: const Icon(Icons.add_rounded),
                   label: const Text('Add Channel'),
                 )
-              : null,
+              : FloatingActionButton.extended(
+                  onPressed: () => _showAddChecklistDialog(context),
+                  icon: const Icon(Icons.add_task_rounded),
+                  label: const Text('Add Step'),
+                ),
           body: LayoutBuilder(
             builder: (context, constraints) {
               final bool isWide =
@@ -98,11 +200,13 @@ class _PlaybookScreenState extends State<PlaybookScreen> {
                                 channels: channels,
                                 controller: controller,
                               )
-                            : const EmptyState(
-                                icon: Icons.checklist_rounded,
-                                title: 'Disaster Checklist',
-                                message:
-                                    'Before / During / After checklist view is added in Prompt 20.',
+                            : _ChecklistPhaseView(
+                                controller: controller,
+                                selectedPhase: _selectedPhase,
+                                onPhaseChanged: (phase) =>
+                                    setState(() => _selectedPhase = phase),
+                                onAddStep: () =>
+                                    _showAddChecklistDialog(context),
                               ),
                       ),
                     ],
@@ -342,6 +446,213 @@ class _ChannelCard extends StatelessWidget {
               ],
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _ChecklistPhaseView extends StatelessWidget {
+  const _ChecklistPhaseView({
+    required this.controller,
+    required this.selectedPhase,
+    required this.onPhaseChanged,
+    required this.onAddStep,
+  });
+
+  final CashKitController controller;
+  final DisasterPhase selectedPhase;
+  final ValueChanged<DisasterPhase> onPhaseChanged;
+  final VoidCallback onAddStep;
+
+  Future<void> _confirmResetPhase(BuildContext context) async {
+    final bool? ok = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text('Reset ${selectedPhase.label} checklist?'),
+        content: const Text(
+          'Uncheck all items in this phase so you can run through them again.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: const Text('Cancel'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: const Text('Reset phase'),
+          ),
+        ],
+      ),
+    );
+    if (ok == true) {
+      await controller.resetChecklistPhase(selectedPhase);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    final ColorScheme scheme = theme.colorScheme;
+    final List<ChecklistItem> phaseItems = controller.checklist
+        .where((item) => item.phase == selectedPhase)
+        .toList();
+    final double phaseProgress =
+        controller.checklistCompletion(phase: selectedPhase);
+    final int pct = (phaseProgress * 100).round();
+    final int doneCount = phaseItems.where((i) => i.isDone).length;
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(
+        AppConstants.spaceMd,
+        AppConstants.spaceSm,
+        AppConstants.spaceMd,
+        96,
+      ),
+      children: [
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: [
+              for (final DisasterPhase phase in DisasterPhase.values) ...[
+                if (phase != DisasterPhase.values.first)
+                  const SizedBox(width: 8),
+                ChoiceChip(
+                  label: Text(
+                    '${phase.label} (${(controller.checklistCompletion(phase: phase) * 100).round()}%)',
+                  ),
+                  selected: selectedPhase == phase,
+                  onSelected: (_) => onPhaseChanged(phase),
+                ),
+              ],
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        Card(
+          child: Padding(
+            padding: const EdgeInsets.all(AppConstants.spaceMd),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            '${selectedPhase.label} Disaster Progress',
+                            style: theme.textTheme.titleSmall,
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            '$doneCount of ${phaseItems.length} steps complete ($pct%)',
+                            style: AppTheme.tabular(
+                              theme.textTheme.bodySmall ?? const TextStyle(),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    TextButton.icon(
+                      onPressed: doneCount > 0
+                          ? () => _confirmResetPhase(context)
+                          : null,
+                      icon: const Icon(Icons.restart_alt_rounded, size: 18),
+                      label: const Text('Reset'),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 10),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(999),
+                  child: LinearProgressIndicator(
+                    value: phaseProgress.clamp(0.0, 1.0),
+                    minHeight: 8,
+                    backgroundColor:
+                        scheme.outlineVariant.withValues(alpha: 0.45),
+                    semanticsLabel: '${selectedPhase.label} checklist progress',
+                    semanticsValue: '$pct',
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        const SizedBox(height: 12),
+        if (phaseItems.isEmpty)
+          Card(
+            child: EmptyState(
+              icon: Icons.playlist_add_check_rounded,
+              title: 'No ${selectedPhase.label.toLowerCase()} steps yet',
+              message:
+                  'Add custom cash-handling steps tailored to your household plan.',
+              actionLabel: 'Add Step',
+              onAction: onAddStep,
+            ),
+          )
+        else
+          Card(
+            clipBehavior: Clip.antiAlias,
+            child: Column(
+              children: [
+                for (int i = 0; i < phaseItems.length; i++) ...[
+                  if (i > 0) const Divider(height: 1),
+                  _ChecklistRow(
+                    item: phaseItems[i],
+                    onToggle: () =>
+                        controller.toggleChecklistItem(phaseItems[i].id),
+                    onDelete: () =>
+                        controller.deleteChecklistItem(phaseItems[i].id),
+                  ),
+                ],
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+class _ChecklistRow extends StatelessWidget {
+  const _ChecklistRow({
+    required this.item,
+    required this.onToggle,
+    required this.onDelete,
+  });
+
+  final ChecklistItem item;
+  final VoidCallback onToggle;
+  final VoidCallback onDelete;
+
+  @override
+  Widget build(BuildContext context) {
+    final ThemeData theme = Theme.of(context);
+    return CheckboxListTile(
+      value: item.isDone,
+      onChanged: (_) => onToggle(),
+      controlAffinity: ListTileControlAffinity.leading,
+      title: Text(
+        item.title,
+        style: theme.textTheme.bodyLarge?.copyWith(
+          fontWeight: FontWeight.w600,
+          decoration: item.isDone ? TextDecoration.lineThrough : null,
+        ),
+      ),
+      subtitle: item.detail.trim().isNotEmpty
+          ? Text(
+              item.detail,
+              style: theme.textTheme.bodySmall,
+            )
+          : null,
+      secondary: IconButton(
+        tooltip: 'Delete step',
+        onPressed: onDelete,
+        icon: Icon(
+          Icons.delete_outline_rounded,
+          size: 20,
+          color: theme.colorScheme.onSurfaceVariant,
         ),
       ),
     );
