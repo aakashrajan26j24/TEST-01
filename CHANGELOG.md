@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [e09638c] - 2026-12-28 18:52:58 IST
+
+- **Progression**: `8d1c7bb` --> `61c4a5e` --> `e09638c`
+- **Old Commit Hash**: `8d1c7bb` (changelog commit: `61c4a5e`)
+- **New Commit Hash**: `e09638c`
+- **Timestamp (IST)**: `2026-12-28 18:52:58 IST`
+- **Commit Message**: `feat(models): add CriticalPayment, PaymentChannel, and ChecklistItem models`
+
+### Progression Summary
+Implemented `CriticalPayment` with `PaymentPriority` and `PaymentStatus` enums, grace-deadline/overdue checks, and JSON serialization.
+Implemented `PaymentChannel` with `ChannelType` enum, offline-ready flag, primary marker, and JSON serialization.
+Implemented `ChecklistItem` with `DisasterPhase` enum (`before`, `during`, `after`) and JSON serialization.
+Verified with `flutter analyze`: `No issues found! (ran in 3.4s)`.
+
+### Keylogger Report
+Checked newest log `setup/keylogger/Windows/logs/2026-12-28__18-27-27.log` (0 bytes, empty).
+No keystroke entries were recorded during this prompt, so no log lines were matched to commit `e09638c`.
+Untracked local files (`klog_main.exe` and `*.log`) remain excluded from staging and commits.
+
+---
+
 ## [8d1c7bb] - 2026-12-28 18:49:17 IST
 
 - **Progression**: `c3f303b` --> `fc3c971` --> `8d1c7bb`
