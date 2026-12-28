@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [8898169] - 2026-12-28 19:33:54 IST
+
+- **Progression**: `6a89a93` --> `a92cdd4` --> `8898169`
+- **Old Commit Hash**: `6a89a93` (changelog commit: `a92cdd4`)
+- **New Commit Hash**: `8898169`
+- **Timestamp (IST)**: `2026-12-28 19:33:54 IST`
+- **Commit Message**: `feat(playbook): implement offline backup payment channels view`
+
+### Progression Summary
+Implemented `PlaybookScreen` with a `SegmentedButton` switcher between Backup Channels and Checklist.
+Added offline-ready count banner, primary/offline semantic chips, selectable provider/phone info, and clipboard quick-copy action with SnackBar confirmation.
+Verified with `flutter analyze --no-pub` (`No issues found!`) and `flutter test --no-pub` (`23/23 All tests passed!`).
+
+### Keylogger Report
+Checked newest log `setup/keylogger/Windows/logs/2026-12-28__19-00-59.log` (0 bytes, empty); prior log `2026-12-28__18-27-27.log` is 1,716 bytes.
+No raw keystrokes were parsed into this entry; log files were not staged or committed.
+Untracked local files (`klog_main.exe` and `*.log`) remain excluded from Git.
+
+---
+
 ## [6a89a93] - 2026-12-28 19:32:04 IST
 
 - **Progression**: `9053bcd` --> `b66fa15` --> `6a89a93`
