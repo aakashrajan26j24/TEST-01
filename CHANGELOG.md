@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [fb7d250] - 2026-12-28 19:37:09 IST
+
+- **Progression**: `cba8f89` --> `14aebdc` --> `fb7d250`
+- **Old Commit Hash**: `cba8f89` (changelog commit: `14aebdc`)
+- **New Commit Hash**: `fb7d250`
+- **Timestamp (IST)**: `2026-12-28 19:37:09 IST`
+- **Commit Message**: `feat(playbook): add Before/During/After disaster checklist`
+
+### Progression Summary
+Added interactive Before / During / After disaster checklist view inside `PlaybookScreen` with phase choice chips and completion percentages.
+Added progress meter (numeric `semanticsValue`), reset-phase confirmation dialog, add-custom-step dialog (`Add Step` FAB), and toggle/delete actions.
+Screenshot `04-playbook.png` not captured yet (will capture once app screens are complete).
+Verified with `flutter analyze --no-pub` (`No issues found!`) and `flutter test --no-pub` (`23/23 All tests passed!`).
+
+### Keylogger Report
+Checked newest log `setup/keylogger/Windows/logs/2026-12-28__19-00-59.log` (0 bytes, empty); prior log `2026-12-28__18-27-27.log` is 1,716 bytes.
+No raw keystrokes were parsed into this entry; log files were not staged or committed.
+Untracked local files (`klog_main.exe` and `*.log`) remain excluded from Git.
+
+---
+
 ## [cba8f89] - 2026-12-28 19:35:02 IST
 
 - **Progression**: `8898169` --> `8097445` --> `cba8f89`
