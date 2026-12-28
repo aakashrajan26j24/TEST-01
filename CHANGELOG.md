@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [8d1c7bb] - 2026-12-28 18:49:17 IST
+
+- **Progression**: `c3f303b` --> `fc3c971` --> `8d1c7bb`
+- **Old Commit Hash**: `c3f303b` (changelog commit: `fc3c971`)
+- **New Commit Hash**: `8d1c7bb`
+- **Timestamp (IST)**: `2026-12-28 18:49:17 IST`
+- **Commit Message**: `feat(models): add AppSettings and CashReserveEntry models`
+
+### Progression Summary
+Implemented `AppSettings` with currency, monthly expense, target months, household size, theme mode, derived target/burn helpers, and JSON serialization.
+Implemented `CashReserveEntry` with `ReserveLocation` and `ReserveCategory` enums, denomination totals, offline-ready flag, and JSON serialization.
+Used `package:material_ui/material_ui.dart` for Flutter 3.50.4 compatibility.
+Verified with `flutter analyze`: `No issues found! (ran in 6.1s)`.
+
+### Keylogger Report
+Checked newest log `setup/keylogger/Windows/logs/2026-12-28__18-27-27.log` (0 bytes, empty).
+No keystroke entries were recorded during this prompt, so no log lines were matched to commit `8d1c7bb`.
+Untracked local files (`klog_main.exe` and `*.log`) remain excluded from staging and commits.
+
+---
+
 ## [c3f303b] - 2026-12-28 18:46:54 IST
 
 - **Progression**: `246c139` --> `1b5085e` --> `c3f303b`
