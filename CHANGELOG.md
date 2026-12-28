@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [b3fbdc6] - 2026-12-28 19:02:13 IST
+
+- **Progression**: `ba41519` --> `bb2ec11` --> `b3fbdc6`
+- **Old Commit Hash**: `ba41519` (changelog commit: `bb2ec11`)
+- **New Commit Hash**: `b3fbdc6`
+- **Timestamp (IST)**: `2026-12-28 19:02:13 IST`
+- **Commit Message**: `feat(utils): add ReadinessCalculator with unit tests`
+
+### Progression Summary
+Added `ReadinessCalculator` with reserve totals, offline-ready cash, category/location grouping, goal progress, and coverage days.
+Added denomination sum, urgent/overdue payment totals, top urgent sorting, checklist completion, and 0-100 composite readiness score.
+Added 6 unit tests in `test/core/readiness_calculator_test.dart` covering normal and zero-budget edge cases.
+Verified with `flutter analyze` (`No issues found!`) and `flutter test test/core/` (`12/12 All tests passed!`).
+
+### Keylogger Report
+Checked newest log `setup/keylogger/Windows/logs/2026-12-28__19-00-59.log` (0 bytes, empty); prior log `2026-12-28__18-27-27.log` is 1,716 bytes.
+No raw keystrokes were parsed into this entry; log files were not staged or committed.
+Untracked local files (`klog_main.exe` and `*.log`) remain excluded from Git.
+
+---
+
 ## [ba41519] - 2026-12-28 18:59:23 IST
 
 - **Progression**: `e09638c` --> `01f87e3` --> `ba41519`
