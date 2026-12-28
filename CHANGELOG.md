@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [e148b76] - 2026-12-28 19:11:13 IST
+
+- **Progression**: `3273a66` --> `7100d17` --> `e148b76`
+- **Old Commit Hash**: `3273a66` (changelog commit: `7100d17`)
+- **New Commit Hash**: `e148b76`
+- **Timestamp (IST)**: `2026-12-28 19:11:13 IST`
+- **Commit Message**: `feat(shell): add CashKitApp, 4-tab HomeShell, and placeholders`
+
+### Progression Summary
+Implemented `main.dart` (loading `SharedPrefsStorageService` and `CashKitController`) and `app.dart` binding Material 3 light/dark themes.
+Implemented `HomeShell` with a 4-tab `NavigationBar` (`Home`, `Cash`, `Bills`, `Playbook`) and top-bar actions for Disaster Mode and Settings.
+Added compiling placeholder screens for all tabs/routes and replaced the starter counter test in `test/widget_test.dart`.
+Verified with `flutter analyze` (`No issues found!`) and `flutter test` (`23/23 All tests passed!`).
+
+### Keylogger Report
+Checked newest log `setup/keylogger/Windows/logs/2026-12-28__19-00-59.log` (0 bytes, empty); prior log `2026-12-28__18-27-27.log` is 1,716 bytes.
+No raw keystrokes were parsed into this entry; log files were not staged or committed.
+Untracked local files (`klog_main.exe` and `*.log`) remain excluded from Git.
+
+---
+
 ## [3273a66] - 2026-12-28 19:08:37 IST
 
 - **Progression**: `6954560` --> `bc5ea6b` --> `3273a66`
