@@ -34,6 +34,7 @@ class ReserveScreen extends StatelessWidget {
         return Scaffold(
           backgroundColor: Colors.transparent,
           floatingActionButton: FloatingActionButton.extended(
+            heroTag: 'fab_add_cash',
             onPressed: () => CashEntrySheet.show(
               context,
               controller: controller,

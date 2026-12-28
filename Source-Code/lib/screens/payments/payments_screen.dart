@@ -71,6 +71,7 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
         return Scaffold(
           backgroundColor: Colors.transparent,
           floatingActionButton: FloatingActionButton.extended(
+            heroTag: 'fab_add_bill',
             onPressed: () => PaymentEntrySheet.show(
               context,
               controller: controller,

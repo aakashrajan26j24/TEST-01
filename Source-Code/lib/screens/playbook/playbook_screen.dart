@@ -141,6 +141,7 @@ class _PlaybookScreenState extends State<PlaybookScreen> {
           backgroundColor: Colors.transparent,
           floatingActionButton: _section == _PlaybookSection.channels
               ? FloatingActionButton.extended(
+                  heroTag: 'fab_add_channel',
                   onPressed: () => PaymentChannelSheet.show(
                     context,
                     controller: controller,
@@ -149,6 +150,7 @@ class _PlaybookScreenState extends State<PlaybookScreen> {
                   label: const Text('Add Channel'),
                 )
               : FloatingActionButton.extended(
+                  heroTag: 'fab_add_step',
                   onPressed: () => _showAddChecklistDialog(context),
                   icon: const Icon(Icons.add_task_rounded),
                   label: const Text('Add Step'),
