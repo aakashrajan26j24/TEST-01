@@ -135,12 +135,16 @@ class _PillBadge extends StatelessWidget {
                 color: visual.foreground,
               ),
               const SizedBox(width: 4),
-              Text(
-                visual.label,
-                style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                      color: visual.foreground,
-                      fontWeight: FontWeight.w700,
-                    ),
+              Flexible(
+                child: Text(
+                  visual.label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        color: visual.foreground,
+                        fontWeight: FontWeight.w700,
+                      ),
+                ),
               ),
             ],
           ),

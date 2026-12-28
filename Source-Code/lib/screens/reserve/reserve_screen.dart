@@ -509,43 +509,50 @@ class _ReserveEntryTile extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: AppConstants.spaceSm),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Text(
-                    controller.formatMoney(entry.amount),
-                    style: AppTheme.tabular(
-                      (theme.textTheme.titleMedium ?? const TextStyle())
-                          .copyWith(fontWeight: FontWeight.w700),
-                    ),
-                  ),
-                  const SizedBox(height: 4),
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (entry.category == ReserveCategory.cash)
-                        IconButton(
-                          tooltip: 'Count small bills',
-                          visualDensity: VisualDensity.compact,
-                          onPressed: () => DenominationSheet.show(
-                            context,
-                            controller: controller,
-                            entry: entry,
-                          ),
-                          icon: Icon(
-                            Icons.calculate_outlined,
-                            size: 20,
-                            color: scheme.primary,
-                          ),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 132),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerRight,
+                      child: Text(
+                        controller.formatMoney(entry.amount),
+                        style: AppTheme.tabular(
+                          (theme.textTheme.titleMedium ?? const TextStyle())
+                              .copyWith(fontWeight: FontWeight.w700),
                         ),
-                      Icon(
-                        Icons.edit_outlined,
-                        size: 16,
-                        color: scheme.onSurfaceVariant,
                       ),
-                    ],
-                  ),
-                ],
+                    ),
+                    const SizedBox(height: 4),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (entry.category == ReserveCategory.cash)
+                          IconButton(
+                            tooltip: 'Count small bills',
+                            visualDensity: VisualDensity.compact,
+                            onPressed: () => DenominationSheet.show(
+                              context,
+                              controller: controller,
+                              entry: entry,
+                            ),
+                            icon: Icon(
+                              Icons.calculate_outlined,
+                              size: 20,
+                              color: scheme.primary,
+                            ),
+                          ),
+                        Icon(
+                          Icons.edit_outlined,
+                          size: 16,
+                          color: scheme.onSurfaceVariant,
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ],
           ),

@@ -1,4 +1,4 @@
-﻿import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/constants/app_constants.dart';
 import '../core/utils/date_helpers.dart';
@@ -302,6 +302,7 @@ class _PaymentEntrySheetState extends State<PaymentEntrySheet> {
                 children: [
                   Expanded(
                     child: DropdownButtonFormField<PaymentPriority>(
+                      isExpanded: true,
                       initialValue: _priority,
                       decoration: const InputDecoration(labelText: 'Priority'),
                       items: PaymentPriority.values
@@ -320,6 +321,7 @@ class _PaymentEntrySheetState extends State<PaymentEntrySheet> {
                   const SizedBox(width: 12),
                   Expanded(
                     child: DropdownButtonFormField<PaymentStatus>(
+                      isExpanded: true,
                       initialValue: _status,
                       decoration: const InputDecoration(labelText: 'Status'),
                       items: PaymentStatus.values
@@ -339,6 +341,7 @@ class _PaymentEntrySheetState extends State<PaymentEntrySheet> {
               ),
               const SizedBox(height: 12),
               DropdownButtonFormField<String>(
+                isExpanded: true,
                 initialValue: _paymentChannel,
                 decoration: const InputDecoration(
                   labelText: 'Payment channel',

@@ -283,15 +283,25 @@ class DisasterModeScreen extends StatelessWidget {
                                             ),
                                           ),
                                           const SizedBox(width: 8),
-                                          Text(
-                                            controller.formatMoney(
-                                              urgentBills[i].amount,
+                                          ConstrainedBox(
+                                            constraints: const BoxConstraints(
+                                              maxWidth: 132,
                                             ),
-                                            style: AppTheme.tabular(
-                                              const TextStyle(
-                                                color: AppColors.disasterAccent,
-                                                fontSize: 17,
-                                                fontWeight: FontWeight.w800,
+                                            child: FittedBox(
+                                              fit: BoxFit.scaleDown,
+                                              alignment: Alignment.centerRight,
+                                              child: Text(
+                                                controller.formatMoney(
+                                                  urgentBills[i].amount,
+                                                ),
+                                                style: AppTheme.tabular(
+                                                  const TextStyle(
+                                                    color: AppColors
+                                                        .disasterAccent,
+                                                    fontSize: 17,
+                                                    fontWeight: FontWeight.w800,
+                                                  ),
+                                                ),
                                               ),
                                             ),
                                           ),

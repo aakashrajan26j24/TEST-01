@@ -438,16 +438,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                         'Computed target goal',
                                         style: theme.textTheme.labelMedium,
                                       ),
-                                      Text(
-                                        controller.formatMoney(
-                                          settings.targetReserveAmount,
-                                        ),
-                                        style: AppTheme.tabular(
-                                          (theme.textTheme.titleMedium ??
-                                                  const TextStyle())
-                                              .copyWith(
-                                            color: scheme.primary,
-                                            fontWeight: FontWeight.w800,
+                                      const SizedBox(width: 8),
+                                      Flexible(
+                                        child: FittedBox(
+                                          fit: BoxFit.scaleDown,
+                                          alignment: Alignment.centerRight,
+                                          child: Text(
+                                            controller.formatMoney(
+                                              settings.targetReserveAmount,
+                                            ),
+                                            style: AppTheme.tabular(
+                                              (theme.textTheme.titleMedium ??
+                                                      const TextStyle())
+                                                  .copyWith(
+                                                color: scheme.primary,
+                                                fontWeight: FontWeight.w800,
+                                              ),
+                                            ),
                                           ),
                                         ),
                                       ),

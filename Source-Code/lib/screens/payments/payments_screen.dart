@@ -451,23 +451,31 @@ class _PaymentCard extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: AppConstants.spaceSm),
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.end,
-                children: [
-                  Text(
-                    controller.formatMoney(payment.amount),
-                    style: AppTheme.tabular(
-                      (theme.textTheme.titleMedium ?? const TextStyle())
-                          .copyWith(fontWeight: FontWeight.w800),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 112),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerRight,
+                      child: Text(
+                        controller.formatMoney(payment.amount),
+                        style: AppTheme.tabular(
+                          (theme.textTheme.titleMedium ?? const TextStyle())
+                              .copyWith(fontWeight: FontWeight.w800),
+                        ),
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 4),
-                  IconButton(
-                    tooltip: toggleTooltip,
-                    onPressed: () => controller.cyclePaymentStatus(payment.id),
-                    icon: Icon(toggleIcon, color: scheme.primary),
-                  ),
-                ],
+                    const SizedBox(height: 4),
+                    IconButton(
+                      tooltip: toggleTooltip,
+                      onPressed: () =>
+                          controller.cyclePaymentStatus(payment.id),
+                      icon: Icon(toggleIcon, color: scheme.primary),
+                    ),
+                  ],
+                ),
               ),
             ],
           ),

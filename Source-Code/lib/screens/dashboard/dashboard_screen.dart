@@ -250,12 +250,16 @@ class _InlinePill extends StatelessWidget {
         children: [
           Icon(icon, size: 13, color: scheme.primary),
           const SizedBox(width: 4),
-          Text(
-            text,
-            style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                  color: scheme.onSurface,
-                  fontWeight: FontWeight.w600,
-                ),
+          Flexible(
+            child: Text(
+              text,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                    color: scheme.onSurface,
+                    fontWeight: FontWeight.w600,
+                  ),
+            ),
           ),
         ],
       ),
@@ -592,12 +596,19 @@ class _UrgentBillRow extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: AppConstants.spaceSm),
-              Text(
-                amountText,
-                style: AppTheme.tabular(
-                  (Theme.of(context).textTheme.titleMedium ??
-                          const TextStyle())
-                      .copyWith(fontWeight: FontWeight.w700),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 132),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  alignment: Alignment.centerRight,
+                  child: Text(
+                    amountText,
+                    style: AppTheme.tabular(
+                      (Theme.of(context).textTheme.titleMedium ??
+                              const TextStyle())
+                          .copyWith(fontWeight: FontWeight.w700),
+                    ),
+                  ),
                 ),
               ),
             ],
