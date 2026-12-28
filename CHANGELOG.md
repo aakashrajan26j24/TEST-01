@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [420e340] - 2026-12-28 19:21:44 IST
+
+- **Progression**: `6ee6f4e` --> `009e837` --> `420e340`
+- **Old Commit Hash**: `6ee6f4e` (changelog commit: `009e837`)
+- **New Commit Hash**: `420e340`
+- **Timestamp (IST)**: `2026-12-28 19:21:44 IST`
+- **Commit Message**: `feat(dashboard): implement readiness dashboard screen`
+
+### Progression Summary
+Implemented `DashboardScreen` with hero `ReadinessRing`, goal progress bar, offline/playbook pills, and high-contrast Disaster Mode quick-card banner.
+Added responsive 2-col/4-col metric grid (Cash Reserve, Offline Ready, Coverage days, Urgent Bills), urgent bills preview with grace status, and playbook snapshot.
+Fixed `LinearProgressIndicator.semanticsValue` to numeric string (`'$pctInt'`) for Flutter 3.50 semantics assertions; screenshot `01-dashboard.png` not captured yet.
+Verified with `flutter analyze --no-pub` (`No issues found!`) and `flutter test --no-pub` (`23/23 All tests passed!`).
+
+### Keylogger Report
+Checked newest log `setup/keylogger/Windows/logs/2026-12-28__19-00-59.log` (0 bytes, empty); prior log `2026-12-28__18-27-27.log` is 1,716 bytes.
+No raw keystrokes were parsed into this entry; log files were not staged or committed.
+Untracked local files (`klog_main.exe` and `*.log`) remain excluded from Git.
+
+---
+
 ## [6ee6f4e] - 2026-12-28 19:19:21 IST
 
 - **Progression**: `e148b76` --> `0c5f6b2` --> `6ee6f4e`
