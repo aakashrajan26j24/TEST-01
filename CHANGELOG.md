@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [6a89a93] - 2026-12-28 19:32:04 IST
+
+- **Progression**: `9053bcd` --> `b66fa15` --> `6a89a93`
+- **Old Commit Hash**: `9053bcd` (changelog commit: `b66fa15`)
+- **New Commit Hash**: `6a89a93`
+- **Timestamp (IST)**: `2026-12-28 19:32:04 IST`
+- **Commit Message**: `feat(payments): add PaymentEntrySheet and wire add/edit/delete flows`
+
+### Progression Summary
+Created `PaymentEntrySheet` with validation, due date picker, priority/status selectors, grace-period days, dynamic channel dropdown, autopay switch, and delete confirmation dialog.
+Wired `FloatingActionButton.extended` (`Add Bill`), empty-state action, and tap-to-edit cards into `PaymentsScreen`.
+Screenshot `03-payments.png` not captured yet (will capture once app screens are complete).
+Verified with `flutter analyze --no-pub` (`No issues found!`) and `flutter test --no-pub` (`23/23 All tests passed!`).
+
+### Keylogger Report
+Checked newest log `setup/keylogger/Windows/logs/2026-12-28__19-00-59.log` (0 bytes, empty); prior log `2026-12-28__18-27-27.log` is 1,716 bytes.
+No raw keystrokes were parsed into this entry; log files were not staged or committed.
+Untracked local files (`klog_main.exe` and `*.log`) remain excluded from Git.
+
+---
+
 ## [9053bcd] - 2026-12-28 19:30:38 IST
 
 - **Progression**: `8953fbd` --> `2bcd58f` --> `9053bcd`
