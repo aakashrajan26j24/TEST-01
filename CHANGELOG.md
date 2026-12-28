@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [ba41519] - 2026-12-28 18:59:23 IST
+
+- **Progression**: `e09638c` --> `01f87e3` --> `ba41519`
+- **Old Commit Hash**: `e09638c` (changelog commit: `01f87e3`)
+- **New Commit Hash**: `ba41519`
+- **Timestamp (IST)**: `2026-12-28 18:59:23 IST`
+- **Commit Message**: `feat(utils): add currency and date formatters with unit tests`
+
+### Progression Summary
+Added `CurrencyFormatter` supporting Indian (`INR`) and Western thousands grouping plus compact labels (`k`, `L`, `Cr`, `M`).
+Added `DateHelpers` for calendar-day differences, overdue/due-soon checks, relative due labels, and short date formatting.
+Added 6 unit tests in `test/core/formatters_test.dart`.
+Verified with `flutter analyze` (`No issues found!`) and `flutter test` (`All tests passed!`).
+
+### Keylogger Report
+Checked newest log `setup/keylogger/Windows/logs/2026-12-28__18-27-27.log` (0 bytes, empty).
+No keystroke entries were recorded during this prompt, so no log lines were matched to commit `ba41519`.
+Untracked local files (`klog_main.exe` and `*.log`) remain excluded from staging and commits.
+
+---
+
 ## [e09638c] - 2026-12-28 18:52:58 IST
 
 - **Progression**: `8d1c7bb` --> `61c4a5e` --> `e09638c`
