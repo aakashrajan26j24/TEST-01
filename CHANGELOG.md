@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [277b3d3] - 2026-12-28 19:04:10 IST
+
+- **Progression**: `b3fbdc6` --> `c68578a` --> `277b3d3`
+- **Old Commit Hash**: `b3fbdc6` (changelog commit: `c68578a`)
+- **New Commit Hash**: `277b3d3`
+- **Timestamp (IST)**: `2026-12-28 19:04:10 IST`
+- **Commit Message**: `feat(data): add LocalStorageService and SeedData`
+
+### Progression Summary
+Added `LocalStorageService` abstraction with `SharedPrefsStorageService` and `InMemoryLocalStorage` test fallback.
+Added `SeedData` with starter settings, 5 cash reserve entries (accurate denomination math totaling ₹50,000), 6 critical payments, 5 channels, and 10 phased checklist items.
+Ensured deterministic first-launch usability with zero login or network dependency.
+Verified with `flutter analyze`: `No issues found! (ran in 4.2s)`.
+
+### Keylogger Report
+Checked newest log `setup/keylogger/Windows/logs/2026-12-28__19-00-59.log` (0 bytes, empty); prior log `2026-12-28__18-27-27.log` is 1,716 bytes.
+No raw keystrokes were parsed into this entry; log files were not staged or committed.
+Untracked local files (`klog_main.exe` and `*.log`) remain excluded from Git.
+
+---
+
 ## [b3fbdc6] - 2026-12-28 19:02:13 IST
 
 - **Progression**: `ba41519` --> `bb2ec11` --> `b3fbdc6`
