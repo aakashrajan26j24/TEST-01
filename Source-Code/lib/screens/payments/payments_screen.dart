@@ -7,6 +7,7 @@ import '../../core/utils/date_helpers.dart';
 import '../../models/critical_payment.dart';
 import '../../state/cash_kit_controller.dart';
 import '../../widgets/empty_state.dart';
+import '../../widgets/payment_entry_sheet.dart';
 import '../../widgets/priority_badge.dart';
 
 /// Critical bills & recurring payment schedule with priority/status filters,
@@ -67,74 +68,91 @@ class _PaymentsScreenState extends State<PaymentsScreen> {
             .where((p) => p.status == PaymentStatus.paid)
             .fold<double>(0.0, (sum, p) => sum + p.amount);
 
-        return LayoutBuilder(
-          builder: (context, constraints) {
-            final bool isWide =
-                constraints.maxWidth >= AppConstants.wideBreakpoint;
-            return Align(
-              alignment: Alignment.topCenter,
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxWidth: isWide ? 1040 : double.infinity,
-                ),
-                child: ListView(
-                  padding: const EdgeInsets.fromLTRB(
-                    AppConstants.spaceMd,
-                    AppConstants.spaceMd,
-                    AppConstants.spaceMd,
-                    96,
+        return Scaffold(
+          backgroundColor: Colors.transparent,
+          floatingActionButton: FloatingActionButton.extended(
+            onPressed: () => PaymentEntrySheet.show(
+              context,
+              controller: controller,
+            ),
+            icon: const Icon(Icons.add_rounded),
+            label: const Text('Add Bill'),
+          ),
+          body: LayoutBuilder(
+            builder: (context, constraints) {
+              final bool isWide =
+                  constraints.maxWidth >= AppConstants.wideBreakpoint;
+              return Align(
+                alignment: Alignment.topCenter,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: isWide ? 1040 : double.infinity,
                   ),
-                  children: [
-                    _PaymentsSummaryCard(
-                      controller: controller,
-                      upcomingTotal: upcomingTotal,
-                      overdueTotal: overdueTotal,
-                      paidTotal: paidTotal,
+                  child: ListView(
+                    padding: const EdgeInsets.fromLTRB(
+                      AppConstants.spaceMd,
+                      AppConstants.spaceMd,
+                      AppConstants.spaceMd,
+                      96,
                     ),
-                    const SizedBox(height: AppConstants.spaceMd),
-                    _FilterBar(
-                      priorityFilter: _priorityFilter,
-                      statusFilter: _statusFilter,
-                      onPriorityChanged: (p) =>
-                          setState(() => _priorityFilter = p),
-                      onStatusChanged: (s) =>
-                          setState(() => _statusFilter = s),
-                    ),
-                    const SizedBox(height: AppConstants.spaceMd),
-                    if (visible.isEmpty)
-                      Card(
-                        child: EmptyState(
-                          icon: Icons.receipt_long_outlined,
-                          title: all.isEmpty
-                              ? 'No critical bills added'
-                              : 'No matching bills',
-                          message: all.isEmpty
-                              ? 'Track essential utilities, rent, medicine, and insurance due during an outage.'
-                              : 'Try clearing the active priority or status filters.',
-                          actionLabel: all.isEmpty ? null : 'Clear filters',
-                          actionIcon: Icons.filter_alt_off_outlined,
-                          onAction: all.isEmpty
-                              ? null
-                              : () => setState(() {
-                                    _priorityFilter = null;
-                                    _statusFilter = null;
-                                  }),
-                        ),
-                      )
-                    else
-                      for (final CriticalPayment payment in visible) ...[
-                        _PaymentCard(
-                          payment: payment,
-                          controller: controller,
-                          now: now,
-                        ),
-                        const SizedBox(height: 10),
-                      ],
-                  ],
+                    children: [
+                      _PaymentsSummaryCard(
+                        controller: controller,
+                        upcomingTotal: upcomingTotal,
+                        overdueTotal: overdueTotal,
+                        paidTotal: paidTotal,
+                      ),
+                      const SizedBox(height: AppConstants.spaceMd),
+                      _FilterBar(
+                        priorityFilter: _priorityFilter,
+                        statusFilter: _statusFilter,
+                        onPriorityChanged: (p) =>
+                            setState(() => _priorityFilter = p),
+                        onStatusChanged: (s) =>
+                            setState(() => _statusFilter = s),
+                      ),
+                      const SizedBox(height: AppConstants.spaceMd),
+                      if (visible.isEmpty)
+                        Card(
+                          child: EmptyState(
+                            icon: Icons.receipt_long_outlined,
+                            title: all.isEmpty
+                                ? 'No critical bills added'
+                                : 'No matching bills',
+                            message: all.isEmpty
+                                ? 'Track essential utilities, rent, medicine, and insurance due during an outage.'
+                                : 'Try clearing the active priority or status filters.',
+                            actionLabel:
+                                all.isEmpty ? 'Add Bill' : 'Clear filters',
+                            actionIcon: all.isEmpty
+                                ? Icons.add_rounded
+                                : Icons.filter_alt_off_outlined,
+                            onAction: all.isEmpty
+                                ? () => PaymentEntrySheet.show(
+                                      context,
+                                      controller: controller,
+                                    )
+                                : () => setState(() {
+                                      _priorityFilter = null;
+                                      _statusFilter = null;
+                                    }),
+                          ),
+                        )
+                      else
+                        for (final CriticalPayment payment in visible) ...[
+                          _PaymentCard(
+                            payment: payment,
+                            controller: controller,
+                            now: now,
+                          ),
+                          const SizedBox(height: 10),
+                        ],
+                    ],
+                  ),
                 ),
-              ),
-            );
-          },
+              );
+            },
+          ),
         );
       },
     );
@@ -329,6 +347,7 @@ class _PaymentCard extends StatelessWidget {
     };
 
     return Card(
+      clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
         side: BorderSide(
@@ -336,114 +355,121 @@ class _PaymentCard extends StatelessWidget {
           width: overdue ? 1.4 : 1,
         ),
       ),
-      child: Padding(
-        padding: const EdgeInsets.all(AppConstants.spaceMd),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    payment.title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.titleMedium?.copyWith(
-                      decoration: payment.status == PaymentStatus.paid
-                          ? TextDecoration.lineThrough
-                          : null,
+      child: InkWell(
+        onTap: () => PaymentEntrySheet.show(
+          context,
+          controller: controller,
+          existing: payment,
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(AppConstants.spaceMd),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      payment.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        decoration: payment.status == PaymentStatus.paid
+                            ? TextDecoration.lineThrough
+                            : null,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 6),
-                  Wrap(
-                    spacing: 6,
-                    runSpacing: 6,
-                    children: [
-                      PriorityBadge(priority: payment.priority, compact: true),
-                      PaymentStatusBadge(status: payment.status, compact: true),
-                      if (payment.autopay)
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 8,
-                            vertical: 3,
+                    const SizedBox(height: 6),
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 6,
+                      children: [
+                        PriorityBadge(priority: payment.priority, compact: true),
+                        PaymentStatusBadge(status: payment.status, compact: true),
+                        if (payment.autopay)
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 3,
+                            ),
+                            decoration: BoxDecoration(
+                              color: scheme.surfaceContainerHighest,
+                              borderRadius: BorderRadius.circular(999),
+                            ),
+                            child: Text(
+                              'Autopay',
+                              style: theme.textTheme.labelSmall?.copyWith(
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
                           ),
-                          decoration: BoxDecoration(
-                            color: scheme.surfaceContainerHighest,
-                            borderRadius: BorderRadius.circular(999),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 10,
+                      runSpacing: 4,
+                      children: [
+                        Text(
+                          '${DateHelpers.dayMonth(payment.dueDate)} • $dueLabel',
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: overdue
+                                ? overdueAccent
+                                : scheme.onSurfaceVariant,
+                            fontWeight:
+                                overdue ? FontWeight.w700 : FontWeight.w500,
                           ),
-                          child: Text(
-                            'Autopay',
+                        ),
+                        Text(
+                          payment.paymentChannel,
+                          style: theme.textTheme.labelSmall,
+                        ),
+                        if (payment.gracePeriodDays > 0)
+                          Text(
+                            inGrace
+                                ? 'Inside ${payment.gracePeriodDays}d grace'
+                                : '${payment.gracePeriodDays}d grace',
                             style: theme.textTheme.labelSmall?.copyWith(
+                              color: inGrace ? overdueAccent : scheme.primary,
                               fontWeight: FontWeight.w600,
                             ),
                           ),
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  Wrap(
-                    spacing: 10,
-                    runSpacing: 4,
-                    children: [
-                      Text(
-                        '${DateHelpers.dayMonth(payment.dueDate)} • $dueLabel',
-                        style: theme.textTheme.labelSmall?.copyWith(
-                          color: overdue
-                              ? overdueAccent
-                              : scheme.onSurfaceVariant,
-                          fontWeight:
-                              overdue ? FontWeight.w700 : FontWeight.w500,
-                        ),
-                      ),
-                      Text(
-                        payment.paymentChannel,
-                        style: theme.textTheme.labelSmall,
-                      ),
-                      if (payment.gracePeriodDays > 0)
-                        Text(
-                          inGrace
-                              ? 'Inside ${payment.gracePeriodDays}d grace'
-                              : '${payment.gracePeriodDays}d grace',
-                          style: theme.textTheme.labelSmall?.copyWith(
-                            color: inGrace ? overdueAccent : scheme.primary,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                    ],
-                  ),
-                  if (payment.note.isNotEmpty) ...[
-                    const SizedBox(height: 6),
-                    Text(
-                      payment.note,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodySmall,
+                      ],
                     ),
+                    if (payment.note.isNotEmpty) ...[
+                      const SizedBox(height: 6),
+                      Text(
+                        payment.note,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall,
+                      ),
+                    ],
                   ],
+                ),
+              ),
+              const SizedBox(width: AppConstants.spaceSm),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
+                    controller.formatMoney(payment.amount),
+                    style: AppTheme.tabular(
+                      (theme.textTheme.titleMedium ?? const TextStyle())
+                          .copyWith(fontWeight: FontWeight.w800),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  IconButton(
+                    tooltip: toggleTooltip,
+                    onPressed: () => controller.cyclePaymentStatus(payment.id),
+                    icon: Icon(toggleIcon, color: scheme.primary),
+                  ),
                 ],
               ),
-            ),
-            const SizedBox(width: AppConstants.spaceSm),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Text(
-                  controller.formatMoney(payment.amount),
-                  style: AppTheme.tabular(
-                    (theme.textTheme.titleMedium ?? const TextStyle())
-                        .copyWith(fontWeight: FontWeight.w800),
-                  ),
-                ),
-                const SizedBox(height: 4),
-                IconButton(
-                  tooltip: toggleTooltip,
-                  onPressed: () => controller.cyclePaymentStatus(payment.id),
-                  icon: Icon(toggleIcon, color: scheme.primary),
-                ),
-              ],
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
