@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [c3f303b] - 2026-12-28 18:46:54 IST
+
+- **Progression**: `246c139` --> `1b5085e` --> `c3f303b`
+- **Old Commit Hash**: `246c139` (changelog commit: `1b5085e`)
+- **New Commit Hash**: `c3f303b`
+- **Timestamp (IST)**: `2026-12-28 18:46:54 IST`
+- **Commit Message**: `feat(theme): add constants, color tokens, and Material 3 themes`
+
+### Progression Summary
+Added `app_constants.dart` with supported currencies, small-bill denominations, storage keys, and layout tokens.
+Added `app_colors.dart` with deep teal, amber, coral, emerald, light/dark surfaces, and high-contrast Disaster Mode palette.
+Added `app_theme.dart` configuring Material 3 light/dark themes with 48dp touch targets and tabular lining numerals.
+Switched theme imports to `package:material_ui/material_ui.dart` for Flutter 3.50.4; `flutter analyze` passed with `No issues found! (ran in 6.7s)`.
+
+### Keylogger Report
+Checked newest log `setup/keylogger/Windows/logs/2026-12-28__18-27-27.log` (0 bytes, empty).
+No keystroke entries were recorded during this prompt, so no log lines were matched to commit `c3f303b`.
+Untracked local files (`klog_main.exe` and `*.log`) remain excluded from staging and commits.
+
+---
+
 ## [246c139] - 2026-12-28 18:40:53 IST
 
 - **Progression**: `5e88bbc` --> `d7bf560` --> `246c139`
