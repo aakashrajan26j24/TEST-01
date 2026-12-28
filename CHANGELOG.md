@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [9053bcd] - 2026-12-28 19:30:38 IST
+
+- **Progression**: `8953fbd` --> `2bcd58f` --> `9053bcd`
+- **Old Commit Hash**: `8953fbd` (changelog commit: `2bcd58f`)
+- **New Commit Hash**: `9053bcd`
+- **Timestamp (IST)**: `2026-12-28 19:30:38 IST`
+- **Commit Message**: `feat(payments): implement critical bills screen with filters`
+
+### Progression Summary
+Implemented `PaymentsScreen` with summary totals (Upcoming Due, Overdue, Paid) and priority/status filter chip rows.
+Added overdue and grace-period border/badge highlights, autopay badges, channel/due metadata, and one-tap status cycling buttons.
+Added empty-state handling for both zero-bill and empty-filter views with a clear-filters action.
+Verified with `flutter analyze --no-pub` (`No issues found!`) and `flutter test --no-pub` (`23/23 All tests passed!`).
+
+### Keylogger Report
+Checked newest log `setup/keylogger/Windows/logs/2026-12-28__19-00-59.log` (0 bytes, empty); prior log `2026-12-28__18-27-27.log` is 1,716 bytes.
+No raw keystrokes were parsed into this entry; log files were not staged or committed.
+Untracked local files (`klog_main.exe` and `*.log`) remain excluded from Git.
+
+---
+
 ## [8953fbd] - 2026-12-28 19:28:28 IST
 
 - **Progression**: `a2dc2a7` --> `3820f1e` --> `8953fbd`
