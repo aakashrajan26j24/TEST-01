@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [7feaded] - 2026-12-28 19:40:53 IST
+
+- **Progression**: `3ee41b9` --> `80f76a9` --> `7feaded`
+- **Old Commit Hash**: `3ee41b9` (changelog commit: `80f76a9`)
+- **New Commit Hash**: `7feaded`
+- **Timestamp (IST)**: `2026-12-28 19:40:53 IST`
+- **Commit Message**: `feat(settings): implement settings and JSON backup screen`
+
+### Progression Summary
+Implemented `SettingsScreen` with System/Light/Dark theme `SegmentedButton`, currency selector (`INR`, `USD`, `EUR`, `GBP`, `AUD`, `CAD`), monthly essentials input, and target months/household steppers.
+Added local JSON snapshot export dialog (with copy), import dialog (with `FormatException` validation), reset-sample-data confirmation, and About card.
+Screenshot `06-settings.png` not captured yet (will attempt batch capture before final report).
+Verified with `flutter analyze --no-pub` (`No issues found!`) and `flutter test --no-pub` (`23/23 All tests passed!`).
+
+### Keylogger Report
+Checked newest log `setup/keylogger/Windows/logs/2026-12-28__19-00-59.log` (0 bytes, empty); prior log `2026-12-28__18-27-27.log` is 1,716 bytes.
+No raw keystrokes were parsed into this entry; log files were not staged or committed.
+Untracked local files (`klog_main.exe` and `*.log`) remain excluded from Git.
+
+---
+
 ## [3ee41b9] - 2026-12-28 19:39:26 IST
 
 - **Progression**: `578d008` --> `3ee41b9`
