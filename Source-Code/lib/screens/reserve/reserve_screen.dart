@@ -8,6 +8,7 @@ import '../../core/utils/readiness_calculator.dart';
 import '../../models/cash_reserve_entry.dart';
 import '../../state/cash_kit_controller.dart';
 import '../../widgets/cash_entry_sheet.dart';
+import '../../widgets/denomination_sheet.dart';
 import '../../widgets/empty_state.dart';
 
 /// Emergency cash reserve vault showing target progress, category totals, and
@@ -518,10 +519,30 @@ class _ReserveEntryTile extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 4),
-                  Icon(
-                    Icons.edit_outlined,
-                    size: 16,
-                    color: scheme.onSurfaceVariant,
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (entry.category == ReserveCategory.cash)
+                        IconButton(
+                          tooltip: 'Count small bills',
+                          visualDensity: VisualDensity.compact,
+                          onPressed: () => DenominationSheet.show(
+                            context,
+                            controller: controller,
+                            entry: entry,
+                          ),
+                          icon: Icon(
+                            Icons.calculate_outlined,
+                            size: 20,
+                            color: scheme.primary,
+                          ),
+                        ),
+                      Icon(
+                        Icons.edit_outlined,
+                        size: 16,
+                        color: scheme.onSurfaceVariant,
+                      ),
+                    ],
                   ),
                 ],
               ),
