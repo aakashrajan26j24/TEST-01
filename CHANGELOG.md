@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [56b3738] - 2026-12-28 19:56:56 IST
+
+- **Progression**: `d2a7d96` --> `a19f11a` --> `56b3738`
+- **Old Commit Hash**: `d2a7d96` (changelog commit: `a19f11a`)
+- **New Commit Hash**: `56b3738`
+- **Timestamp (IST)**: `2026-12-28 19:56:56 IST`
+- **Commit Message**: `docs(release): update README and disable kotlin incremental cache for Windows builds`
+
+### Progression Summary
+Verified final release state with `flutter analyze --no-pub` (`No issues found!`) and `flutter test --no-pub` (`32/32 All tests passed!`).
+Set `kotlin.incremental=false` in `Source-Code/android/gradle.properties` to resolve `:shared_preferences_android:compileReleaseKotlin` cache close errors on Windows.
+Built release artifacts locally without committing binaries: `apk/cash_kit-1.0.0.apk` (52,290,373 bytes / 49.87 MB) and `apk/cash_kit-1.0.0.aab` (51,769,332 bytes / 49.37 MB).
+Updated `README.md` with complete feature list, verification summary, build commands, and honest screenshot index (0/6 captured).
+
+### Keylogger Report
+Process check showed `klog_main` is not currently running; newest log `setup/keylogger/Windows/logs/2026-12-28__19-00-59.log` is 0 bytes (empty), and prior log `2026-12-28__18-27-27.log` is 1,716 bytes.
+No raw keystrokes were parsed into this entry; log files were not staged or committed.
+Untracked local files (`klog_main.exe`, `*.log`, `apk/*.apk`, and `apk/*.aab`) remain excluded from Git.
+
+---
+
 ## [d2a7d96] - 2026-12-28 19:46:56 IST
 
 - **Progression**: `0caddd8` --> `c693198` --> `d2a7d96`
