@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5e88bbc] - 2026-12-28 18:37:38 IST
+
+- **Progression**: `110fd7b` --> `3d33e15` --> `5e88bbc`
+- **Old Commit Hash**: `110fd7b` (changelog commit: `3d33e15`)
+- **New Commit Hash**: `5e88bbc`
+- **Timestamp (IST)**: `2026-12-28 18:37:38 IST`
+- **Commit Message**: `docs(prompts): add 25 sequential Cash Kit build prompts`
+
+### Progression Summary
+Added `PROMPTS_25.md` containing 25 sequential, copy-paste-ready build prompts for Cash Kit.
+Prompts span Flutter scaffolding, theme, models, utils, local storage, state, 4 tabs, Disaster Mode, Settings, tests, polish, and release builds.
+Following the 2-commit workflow across all 25 prompts generates 50 real commits (60+ total, exceeding the 45-commit minimum).
+Included 6 screenshot checkpoints (`01-dashboard.png` through `06-settings.png`) and verification steps in each prompt.
+
+### Keylogger Report
+Checked newest log `setup/keylogger/Windows/logs/2026-12-28__18-27-27.log` (0 bytes, empty).
+No keystroke entries were recorded during this prompt, so no log lines were matched to commit `5e88bbc`.
+Untracked local files (`klog_main.exe` and `*.log`) remain excluded from staging and commits.
+
+---
+
 ## [110fd7b] - 2026-12-28 18:33:56 IST
 
 - **Progression**: `a48c339` --> `110fd7b`
