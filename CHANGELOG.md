@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [8953fbd] - 2026-12-28 19:28:28 IST
+
+- **Progression**: `a2dc2a7` --> `3820f1e` --> `8953fbd`
+- **Old Commit Hash**: `a2dc2a7` (changelog commit: `3820f1e`)
+- **New Commit Hash**: `8953fbd`
+- **Timestamp (IST)**: `2026-12-28 19:28:28 IST`
+- **Commit Message**: `feat(reserve): add small-bill DenominationSheet calculator`
+
+### Progression Summary
+Created `DenominationSheet` draggable modal supporting currency-specific small bills, increment/decrement controls, direct numeric entry, and small-bill percentage indicator.
+Wired live total synchronization back to `CashKitController.updateReserveDenominations` and added calculator action buttons on physical cash entries in `ReserveScreen`.
+Screenshot `02-cash-reserve.png` not captured yet (will capture once app screens are complete).
+Verified with `flutter analyze --no-pub` (`No issues found!`) and `flutter test --no-pub` (`23/23 All tests passed!`).
+
+### Keylogger Report
+Checked newest log `setup/keylogger/Windows/logs/2026-12-28__19-00-59.log` (0 bytes, empty); prior log `2026-12-28__18-27-27.log` is 1,716 bytes.
+No raw keystrokes were parsed into this entry; log files were not staged or committed.
+Untracked local files (`klog_main.exe` and `*.log`) remain excluded from Git.
+
+---
+
 ## [a2dc2a7] - 2026-12-28 19:25:08 IST
 
 - **Progression**: `65295fd` --> `4205cbb` --> `a2dc2a7`
