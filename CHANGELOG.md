@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [6954560] - 2026-12-28 19:06:24 IST
+
+- **Progression**: `277b3d3` --> `bc139e8` --> `6954560`
+- **Old Commit Hash**: `277b3d3` (changelog commit: `bc139e8`)
+- **New Commit Hash**: `6954560`
+- **Timestamp (IST)**: `2026-12-28 19:06:24 IST`
+- **Commit Message**: `feat(data): add CashKitRepository with snapshot tests`
+
+### Progression Summary
+Added `CashKitSnapshot` and `CashKitRepository` with first-launch seeding, per-collection offline load/save, and corruption-safe parsing.
+Added pretty JSON snapshot export, strict `importSnapshotJson` validation with `FormatException`, and `resetToDefaults`.
+Added 4 unit tests in `test/data/cash_kit_repository_test.dart` covering persistence, export/import, validation, and reset.
+Verified with `flutter analyze` (`No issues found!`) and `flutter test` (`16/16 All tests passed!`).
+
+### Keylogger Report
+Checked newest log `setup/keylogger/Windows/logs/2026-12-28__19-00-59.log` (0 bytes, empty); prior log `2026-12-28__18-27-27.log` is 1,716 bytes.
+No raw keystrokes were parsed into this entry; log files were not staged or committed.
+Untracked local files (`klog_main.exe` and `*.log`) remain excluded from Git.
+
+---
+
 ## [277b3d3] - 2026-12-28 19:04:10 IST
 
 - **Progression**: `b3fbdc6` --> `c68578a` --> `277b3d3`
