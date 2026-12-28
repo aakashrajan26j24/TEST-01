@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [0caddd8] - 2026-12-28 19:43:18 IST
+
+- **Progression**: `7feaded` --> `c1eaef8` --> `0caddd8`
+- **Old Commit Hash**: `7feaded` (changelog commit: `c1eaef8`)
+- **New Commit Hash**: `0caddd8`
+- **Timestamp (IST)**: `2026-12-28 19:43:18 IST`
+- **Commit Message**: `test(widget): add shell navigation and CRUD flow tests, fix FAB hero tags`
+
+### Progression Summary
+Added `test/widget/app_shell_test.dart` covering 4-tab navigation, opening/exiting Disaster Mode, and toggling light/dark theme in Settings.
+Added `test/widget/crud_flows_test.dart` covering adding a cash entry, marking a payment paid, toggling a checklist item, and zero-expense narrow-screen rendering.
+Fixed duplicate default FAB Hero tags across `IndexedStack` tabs by assigning unique `heroTag` values (`fab_add_cash`, `fab_add_bill`, `fab_add_channel`, `fab_add_step`).
+Verified with `flutter analyze --no-pub` (`No issues found!`) and `flutter test --no-pub` (`30/30 All tests passed!`).
+
+### Keylogger Report
+Checked newest log `setup/keylogger/Windows/logs/2026-12-28__19-00-59.log` (0 bytes, empty); prior log `2026-12-28__18-27-27.log` is 1,716 bytes.
+No raw keystrokes were parsed into this entry; log files were not staged or committed.
+Untracked local files (`klog_main.exe` and `*.log`) remain excluded from Git.
+
+---
+
 ## [7feaded] - 2026-12-28 19:40:53 IST
 
 - **Progression**: `3ee41b9` --> `80f76a9` --> `7feaded`
