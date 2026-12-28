@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [3ee41b9] - 2026-12-28 19:39:26 IST
+
+- **Progression**: `578d008` --> `3ee41b9`
+- **Old Commit Hash**: `fb7d250` (changelog commit: `578d008`)
+- **New Commit Hash**: `3ee41b9`
+- **Timestamp (IST)**: `2026-12-28 19:39:26 IST`
+- **Commit Message**: `feat(disaster-mode): implement high-contrast offline emergency card`
+
+### Progression Summary
+Implemented `DisasterModeScreen` with AMOLED-friendly dark background (`#0A0A0A`), crisp white text, and amber accent (`#FBBF24`) for outage legibility.
+Displayed offline-ready cash total, `ReadinessRing(onDarkBackground: true)`, coverage days, top 3 urgent bills, critical offline contacts with copy buttons, and checklist phase progress.
+Screenshot `05-disaster-mode.png` not captured yet (will capture once app screens are complete).
+Verified with `flutter analyze --no-pub` (`No issues found!`) and `flutter test --no-pub` (`23/23 All tests passed!`).
+
+### Keylogger Report
+Checked newest log `setup/keylogger/Windows/logs/2026-12-28__19-00-59.log` (0 bytes, empty); prior log `2026-12-28__18-27-27.log` is 1,716 bytes.
+No raw keystrokes were parsed into this entry; log files were not staged or committed.
+Untracked local files (`klog_main.exe` and `*.log`) remain excluded from Git.
+
+---
+
 ## [fb7d250] - 2026-12-28 19:37:09 IST
 
 - **Progression**: `cba8f89` --> `14aebdc` --> `fb7d250`
