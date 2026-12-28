@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [cba8f89] - 2026-12-28 19:35:02 IST
+
+- **Progression**: `8898169` --> `8097445` --> `cba8f89`
+- **Old Commit Hash**: `8898169` (changelog commit: `8097445`)
+- **New Commit Hash**: `cba8f89`
+- **Timestamp (IST)**: `2026-12-28 19:35:02 IST`
+- **Commit Message**: `feat(playbook): add PaymentChannelSheet and wire CRUD flows`
+
+### Progression Summary
+Created `PaymentChannelSheet` supporting cash, card, bank, mobile wallet, and trusted contact types with works-offline/primary toggles and delete confirmation.
+Wired `Add Channel` FAB, empty-state action, and tap-to-edit cards into `PlaybookScreen`.
+Verified with `flutter analyze --no-pub` (`No issues found!`) and `flutter test --no-pub` (`23/23 All tests passed!`).
+
+### Keylogger Report
+Checked newest log `setup/keylogger/Windows/logs/2026-12-28__19-00-59.log` (0 bytes, empty); prior log `2026-12-28__18-27-27.log` is 1,716 bytes.
+No raw keystrokes were parsed into this entry; log files were not staged or committed.
+Untracked local files (`klog_main.exe` and `*.log`) remain excluded from Git.
+
+---
+
 ## [8898169] - 2026-12-28 19:33:54 IST
 
 - **Progression**: `6a89a93` --> `a92cdd4` --> `8898169`
