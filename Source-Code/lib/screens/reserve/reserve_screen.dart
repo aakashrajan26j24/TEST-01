@@ -7,6 +7,7 @@ import '../../core/utils/date_helpers.dart';
 import '../../core/utils/readiness_calculator.dart';
 import '../../models/cash_reserve_entry.dart';
 import '../../state/cash_kit_controller.dart';
+import '../../widgets/cash_entry_sheet.dart';
 import '../../widgets/empty_state.dart';
 
 /// Emergency cash reserve vault showing target progress, category totals, and
@@ -29,51 +30,67 @@ class ReserveScreen extends StatelessWidget {
         final Map<ReserveCategory, double> byCategory =
             ReadinessCalculator.reserveByCategory(entries);
 
-        return LayoutBuilder(
-          builder: (context, constraints) {
-            final bool isWide =
-                constraints.maxWidth >= AppConstants.wideBreakpoint;
-            return Align(
-              alignment: Alignment.topCenter,
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxWidth: isWide ? 1040 : double.infinity,
-                ),
-                child: entries.isEmpty
-                    ? EmptyState(
-                        icon: Icons.account_balance_wallet_outlined,
-                        title: 'No cash reserves recorded',
-                        message:
-                            'Track physical cash, go-bag envelopes, prepaid cards, and liquid bank reserves for outages.',
-                      )
-                    : ListView(
-                        padding: const EdgeInsets.fromLTRB(
-                          AppConstants.spaceMd,
-                          AppConstants.spaceMd,
-                          AppConstants.spaceMd,
-                          96,
+        return Scaffold(
+          backgroundColor: Colors.transparent,
+          floatingActionButton: FloatingActionButton.extended(
+            onPressed: () => CashEntrySheet.show(
+              context,
+              controller: controller,
+            ),
+            icon: const Icon(Icons.add_rounded),
+            label: const Text('Add Cash'),
+          ),
+          body: LayoutBuilder(
+            builder: (context, constraints) {
+              final bool isWide =
+                  constraints.maxWidth >= AppConstants.wideBreakpoint;
+              return Align(
+                alignment: Alignment.topCenter,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: isWide ? 1040 : double.infinity,
+                  ),
+                  child: entries.isEmpty
+                      ? EmptyState(
+                          icon: Icons.account_balance_wallet_outlined,
+                          title: 'No cash reserves recorded',
+                          message:
+                              'Track physical cash, go-bag envelopes, prepaid cards, and liquid bank reserves for outages.',
+                          actionLabel: 'Add Reserve',
+                          onAction: () => CashEntrySheet.show(
+                            context,
+                            controller: controller,
+                          ),
+                        )
+                      : ListView(
+                          padding: const EdgeInsets.fromLTRB(
+                            AppConstants.spaceMd,
+                            AppConstants.spaceMd,
+                            AppConstants.spaceMd,
+                            96,
+                          ),
+                          children: [
+                            _ReserveSummaryCard(
+                              controller: controller,
+                              total: total,
+                              offline: offline,
+                              target: target,
+                              progress: progress,
+                            ),
+                            const SizedBox(height: AppConstants.spaceMd),
+                            _CategoryBreakdownStrip(
+                              controller: controller,
+                              totals: byCategory,
+                              grandTotal: total,
+                            ),
+                            const SizedBox(height: AppConstants.spaceLg),
+                            ..._buildLocationGroups(context, entries),
+                          ],
                         ),
-                        children: [
-                          _ReserveSummaryCard(
-                            controller: controller,
-                            total: total,
-                            offline: offline,
-                            target: target,
-                            progress: progress,
-                          ),
-                          const SizedBox(height: AppConstants.spaceMd),
-                          _CategoryBreakdownStrip(
-                            controller: controller,
-                            totals: byCategory,
-                            grandTotal: total,
-                          ),
-                          const SizedBox(height: AppConstants.spaceLg),
-                          ..._buildLocationGroups(context, entries),
-                        ],
-                      ),
-              ),
-            );
-          },
+                ),
+              );
+            },
+          ),
         );
       },
     );
@@ -402,96 +419,114 @@ class _ReserveEntryTile extends StatelessWidget {
     final int billCount =
         entry.denominations.values.fold<int>(0, (sum, c) => sum + c);
 
-    return ConstrainedBox(
-      constraints: const BoxConstraints(
-        minHeight: AppConstants.minTouchTarget + 16,
+    return InkWell(
+      onTap: () => CashEntrySheet.show(
+        context,
+        controller: controller,
+        existing: entry,
       ),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppConstants.spaceMd,
-          vertical: 12,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(
+          minHeight: AppConstants.minTouchTarget + 16,
         ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    entry.title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: theme.textTheme.titleSmall,
-                  ),
-                  const SizedBox(height: 4),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 4,
-                    children: [
-                      Text(
-                        entry.category.label,
-                        style: theme.textTheme.labelSmall,
-                      ),
-                      if (entry.isOfflineReady)
-                        Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 6,
-                            vertical: 2,
-                          ),
-                          decoration: BoxDecoration(
-                            color: isDark
-                                ? AppColors.emeraldReadyDarkBg
-                                : AppColors.emeraldReadySoft,
-                            borderRadius: BorderRadius.circular(6),
-                          ),
-                          child: Text(
-                            'Offline',
-                            style: theme.textTheme.labelSmall?.copyWith(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppConstants.spaceMd,
+            vertical: 12,
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      entry.title,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.titleSmall,
+                    ),
+                    const SizedBox(height: 4),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 4,
+                      children: [
+                        Text(
+                          entry.category.label,
+                          style: theme.textTheme.labelSmall,
+                        ),
+                        if (entry.isOfflineReady)
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 6,
+                              vertical: 2,
+                            ),
+                            decoration: BoxDecoration(
                               color: isDark
-                                  ? const Color(0xFF86EFAC)
-                                  : AppColors.emeraldReady,
-                              fontWeight: FontWeight.w700,
+                                  ? AppColors.emeraldReadyDarkBg
+                                  : AppColors.emeraldReadySoft,
+                              borderRadius: BorderRadius.circular(6),
+                            ),
+                            child: Text(
+                              'Offline',
+                              style: theme.textTheme.labelSmall?.copyWith(
+                                color: isDark
+                                    ? const Color(0xFF86EFAC)
+                                    : AppColors.emeraldReady,
+                                fontWeight: FontWeight.w700,
+                              ),
                             ),
                           ),
-                        ),
-                      if (billCount > 0)
-                        Text(
-                          '$billCount bills logged',
-                          style: theme.textTheme.labelSmall?.copyWith(
-                            color: scheme.primary,
+                        if (billCount > 0)
+                          Text(
+                            '$billCount bills logged',
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: scheme.primary,
+                            ),
                           ),
-                        ),
+                      ],
+                    ),
+                    if (entry.note.isNotEmpty) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        entry.note,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall,
+                      ),
                     ],
-                  ),
-                  if (entry.note.isNotEmpty) ...[
-                    const SizedBox(height: 4),
+                    const SizedBox(height: 2),
                     Text(
-                      entry.note,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: theme.textTheme.bodySmall,
+                      'Updated ${DateHelpers.dayMonth(entry.updatedAt)}',
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: scheme.onSurfaceVariant,
+                      ),
                     ),
                   ],
-                  const SizedBox(height: 2),
+                ),
+              ),
+              const SizedBox(width: AppConstants.spaceSm),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
                   Text(
-                    'Updated ${DateHelpers.dayMonth(entry.updatedAt)}',
-                    style: theme.textTheme.labelSmall?.copyWith(
-                      color: scheme.onSurfaceVariant,
+                    controller.formatMoney(entry.amount),
+                    style: AppTheme.tabular(
+                      (theme.textTheme.titleMedium ?? const TextStyle())
+                          .copyWith(fontWeight: FontWeight.w700),
                     ),
+                  ),
+                  const SizedBox(height: 4),
+                  Icon(
+                    Icons.edit_outlined,
+                    size: 16,
+                    color: scheme.onSurfaceVariant,
                   ),
                 ],
               ),
-            ),
-            const SizedBox(width: AppConstants.spaceSm),
-            Text(
-              controller.formatMoney(entry.amount),
-              style: AppTheme.tabular(
-                (theme.textTheme.titleMedium ?? const TextStyle())
-                    .copyWith(fontWeight: FontWeight.w700),
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
