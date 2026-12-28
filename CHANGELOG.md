@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [3273a66] - 2026-12-28 19:08:37 IST
+
+- **Progression**: `6954560` --> `bc5ea6b` --> `3273a66`
+- **Old Commit Hash**: `6954560` (changelog commit: `bc5ea6b`)
+- **New Commit Hash**: `3273a66`
+- **Timestamp (IST)**: `2026-12-28 19:08:37 IST`
+- **Commit Message**: `feat(state): add CashKitController with unit tests`
+
+### Progression Summary
+Added `CashKitController` (`ChangeNotifier`) managing settings, cash reserves, payments, channels, and checklist collections offline.
+Added CRUD methods, denomination sync, payment status cycling, single-primary channel enforcement, and snapshot export/import/reset.
+Added 6 unit tests in `test/state/cash_kit_controller_test.dart` covering metrics, CRUD, status cycles, and persistence workflows.
+Verified with `flutter analyze` (`No issues found!`) and `flutter test` (`22/22 All tests passed!`).
+
+### Keylogger Report
+Checked newest log `setup/keylogger/Windows/logs/2026-12-28__19-00-59.log` (0 bytes, empty); prior log `2026-12-28__18-27-27.log` is 1,716 bytes.
+No raw keystrokes were parsed into this entry; log files were not staged or committed.
+Untracked local files (`klog_main.exe` and `*.log`) remain excluded from Git.
+
+---
+
 ## [6954560] - 2026-12-28 19:06:24 IST
 
 - **Progression**: `277b3d3` --> `bc139e8` --> `6954560`
