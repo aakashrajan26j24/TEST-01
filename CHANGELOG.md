@@ -4,6 +4,26 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [d2a7d96] - 2026-12-28 19:46:56 IST
+
+- **Progression**: `0caddd8` --> `c693198` --> `d2a7d96`
+- **Old Commit Hash**: `0caddd8` (changelog commit: `c693198`)
+- **New Commit Hash**: `d2a7d96`
+- **Timestamp (IST)**: `2026-12-28 19:46:56 IST`
+- **Commit Message**: `fix(ui): polish overflow safety and responsive edge cases`
+
+### Progression Summary
+Added overflow protection (`FittedBox`, `Flexible`, `isExpanded: true`, bounded width constraints) across `DashboardScreen`, `ReserveScreen`, `PaymentsScreen`, `PlaybookScreen`, `DisasterModeScreen`, `SettingsScreen`, `PriorityBadge`, and `PaymentEntrySheet`.
+Added `test/widget/responsive_edge_cases_test.dart` covering dark mode, 9-digit currency values on a narrow 320x740 phone, and a 1280x800 wide web layout.
+Verified with `flutter analyze --no-pub` (`No issues found!`) and `flutter test --no-pub` (`32/32 All tests passed!`).
+
+### Keylogger Report
+Checked newest log `setup/keylogger/Windows/logs/2026-12-28__19-00-59.log` (0 bytes, empty); prior log `2026-12-28__18-27-27.log` is 1,716 bytes.
+No raw keystrokes were parsed into this entry; log files were not staged or committed.
+Untracked local files (`klog_main.exe` and `*.log`) remain excluded from Git.
+
+---
+
 ## [0caddd8] - 2026-12-28 19:43:18 IST
 
 - **Progression**: `7feaded` --> `c1eaef8` --> `0caddd8`
