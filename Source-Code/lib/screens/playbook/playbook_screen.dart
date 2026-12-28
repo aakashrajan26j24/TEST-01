@@ -6,6 +6,7 @@ import '../../core/theme/app_colors.dart';
 import '../../models/payment_channel.dart';
 import '../../state/cash_kit_controller.dart';
 import '../../widgets/empty_state.dart';
+import '../../widgets/payment_channel_sheet.dart';
 
 /// Disaster playbook housing offline backup payment channels and emergency
 /// phase checklists.
@@ -38,65 +39,78 @@ class _PlaybookScreenState extends State<PlaybookScreen> {
             return a.name.compareTo(b.name);
           });
 
-        return LayoutBuilder(
-          builder: (context, constraints) {
-            final bool isWide =
-                constraints.maxWidth >= AppConstants.wideBreakpoint;
-            return Align(
-              alignment: Alignment.topCenter,
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxWidth: isWide ? 1040 : double.infinity,
-                ),
-                child: Column(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(
-                        AppConstants.spaceMd,
-                        AppConstants.spaceMd,
-                        AppConstants.spaceMd,
-                        AppConstants.spaceSm,
-                      ),
-                      child: SizedBox(
-                        width: double.infinity,
-                        child: SegmentedButton<_PlaybookSection>(
-                          segments: const [
-                            ButtonSegment(
-                              value: _PlaybookSection.channels,
-                              icon: Icon(Icons.credit_card_outlined),
-                              label: Text('Backup Channels'),
-                            ),
-                            ButtonSegment(
-                              value: _PlaybookSection.checklist,
-                              icon: Icon(Icons.checklist_rounded),
-                              label: Text('Checklist'),
-                            ),
-                          ],
-                          selected: {_section},
-                          onSelectionChanged: (selection) {
-                            setState(() => _section = selection.first);
-                          },
+        return Scaffold(
+          backgroundColor: Colors.transparent,
+          floatingActionButton: _section == _PlaybookSection.channels
+              ? FloatingActionButton.extended(
+                  onPressed: () => PaymentChannelSheet.show(
+                    context,
+                    controller: controller,
+                  ),
+                  icon: const Icon(Icons.add_rounded),
+                  label: const Text('Add Channel'),
+                )
+              : null,
+          body: LayoutBuilder(
+            builder: (context, constraints) {
+              final bool isWide =
+                  constraints.maxWidth >= AppConstants.wideBreakpoint;
+              return Align(
+                alignment: Alignment.topCenter,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxWidth: isWide ? 1040 : double.infinity,
+                  ),
+                  child: Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(
+                          AppConstants.spaceMd,
+                          AppConstants.spaceMd,
+                          AppConstants.spaceMd,
+                          AppConstants.spaceSm,
+                        ),
+                        child: SizedBox(
+                          width: double.infinity,
+                          child: SegmentedButton<_PlaybookSection>(
+                            segments: const [
+                              ButtonSegment(
+                                value: _PlaybookSection.channels,
+                                icon: Icon(Icons.credit_card_outlined),
+                                label: Text('Backup Channels'),
+                              ),
+                              ButtonSegment(
+                                value: _PlaybookSection.checklist,
+                                icon: Icon(Icons.checklist_rounded),
+                                label: Text('Checklist'),
+                              ),
+                            ],
+                            selected: {_section},
+                            onSelectionChanged: (selection) {
+                              setState(() => _section = selection.first);
+                            },
+                          ),
                         ),
                       ),
-                    ),
-                    Expanded(
-                      child: _section == _PlaybookSection.channels
-                          ? _ChannelsListView(
-                              channels: channels,
-                              controller: controller,
-                            )
-                          : const EmptyState(
-                              icon: Icons.checklist_rounded,
-                              title: 'Disaster Checklist',
-                              message:
-                                  'Before / During / After checklist view is added in Prompt 20.',
-                            ),
-                    ),
-                  ],
+                      Expanded(
+                        child: _section == _PlaybookSection.channels
+                            ? _ChannelsListView(
+                                channels: channels,
+                                controller: controller,
+                              )
+                            : const EmptyState(
+                                icon: Icons.checklist_rounded,
+                                title: 'Disaster Checklist',
+                                message:
+                                    'Before / During / After checklist view is added in Prompt 20.',
+                              ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            );
-          },
+              );
+            },
+          ),
         );
       },
     );
@@ -125,11 +139,16 @@ class _ChannelsListView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (channels.isEmpty) {
-      return const EmptyState(
+      return EmptyState(
         icon: Icons.wifi_off_rounded,
         title: 'No backup channels saved',
         message:
             'Add physical cash, prepaid cards, secondary banks, or trusted contacts for network outages.',
+        actionLabel: 'Add Channel',
+        onAction: () => PaymentChannelSheet.show(
+          context,
+          controller: controller,
+        ),
       );
     }
 
@@ -177,6 +196,11 @@ class _ChannelsListView extends StatelessWidget {
           _ChannelCard(
             channel: channel,
             onCopy: () => _copyInfo(context, channel),
+            onTap: () => PaymentChannelSheet.show(
+              context,
+              controller: controller,
+              existing: channel,
+            ),
           ),
           const SizedBox(height: 10),
         ],
@@ -189,10 +213,12 @@ class _ChannelCard extends StatelessWidget {
   const _ChannelCard({
     required this.channel,
     required this.onCopy,
+    required this.onTap,
   });
 
   final PaymentChannel channel;
   final VoidCallback onCopy;
+  final VoidCallback onTap;
 
   static IconData _iconFor(ChannelType type) {
     return switch (type) {
@@ -211,107 +237,111 @@ class _ChannelCard extends StatelessWidget {
     final bool isDark = theme.brightness == Brightness.dark;
 
     return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(AppConstants.spaceMd),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: scheme.primary.withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(10),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(AppConstants.spaceMd),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      color: scheme.primary.withValues(alpha: 0.12),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Icon(_iconFor(channel.type), color: scheme.primary),
                   ),
-                  child: Icon(_iconFor(channel.type), color: scheme.primary),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        channel.name,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: theme.textTheme.titleMedium,
-                      ),
-                      const SizedBox(height: 4),
-                      Wrap(
-                        spacing: 6,
-                        runSpacing: 4,
-                        children: [
-                          Text(
-                            channel.type.label,
-                            style: theme.textTheme.labelSmall,
-                          ),
-                          if (channel.isPrimary)
-                            _TagChip(
-                              label: 'Primary',
-                              icon: Icons.star_rounded,
-                              foreground: isDark
-                                  ? AppColors.primaryTealDark
-                                  : AppColors.primaryTeal,
-                              background: (isDark
-                                      ? AppColors.primaryTealDark
-                                      : AppColors.primaryTeal)
-                                  .withValues(alpha: isDark ? 0.22 : 0.12),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          channel.name,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.titleMedium,
+                        ),
+                        const SizedBox(height: 4),
+                        Wrap(
+                          spacing: 6,
+                          runSpacing: 4,
+                          children: [
+                            Text(
+                              channel.type.label,
+                              style: theme.textTheme.labelSmall,
                             ),
-                          _TagChip(
-                            label: channel.worksOffline
-                                ? 'Works offline'
-                                : 'Needs network',
-                            icon: channel.worksOffline
-                                ? Icons.wifi_off_rounded
-                                : Icons.wifi_rounded,
-                            foreground: channel.worksOffline
-                                ? (isDark
-                                    ? const Color(0xFF86EFAC)
-                                    : AppColors.emeraldReady)
-                                : (isDark
-                                    ? const Color(0xFFFCD34D)
-                                    : AppColors.amberWarning),
-                            background: channel.worksOffline
-                                ? (isDark
-                                    ? AppColors.emeraldReadyDarkBg
-                                    : AppColors.emeraldReadySoft)
-                                : (isDark
-                                    ? AppColors.amberWarningDarkBg
-                                    : AppColors.amberWarningSoft),
-                          ),
-                        ],
-                      ),
-                    ],
+                            if (channel.isPrimary)
+                              _TagChip(
+                                label: 'Primary',
+                                icon: Icons.star_rounded,
+                                foreground: isDark
+                                    ? AppColors.primaryTealDark
+                                    : AppColors.primaryTeal,
+                                background: (isDark
+                                        ? AppColors.primaryTealDark
+                                        : AppColors.primaryTeal)
+                                    .withValues(alpha: isDark ? 0.22 : 0.12),
+                              ),
+                            _TagChip(
+                              label: channel.worksOffline
+                                  ? 'Works offline'
+                                  : 'Needs network',
+                              icon: channel.worksOffline
+                                  ? Icons.wifi_off_rounded
+                                  : Icons.wifi_rounded,
+                              foreground: channel.worksOffline
+                                  ? (isDark
+                                      ? const Color(0xFF86EFAC)
+                                      : AppColors.emeraldReady)
+                                  : (isDark
+                                      ? const Color(0xFFFCD34D)
+                                      : AppColors.amberWarning),
+                              background: channel.worksOffline
+                                  ? (isDark
+                                      ? AppColors.emeraldReadyDarkBg
+                                      : AppColors.emeraldReadySoft)
+                                  : (isDark
+                                      ? AppColors.amberWarningDarkBg
+                                      : AppColors.amberWarningSoft),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  if (channel.providerOrPhone.trim().isNotEmpty)
+                    IconButton(
+                      tooltip: 'Copy contact or account info',
+                      onPressed: onCopy,
+                      icon: const Icon(Icons.copy_rounded, size: 20),
+                    ),
+                ],
+              ),
+              if (channel.providerOrPhone.trim().isNotEmpty) ...[
+                const SizedBox(height: 10),
+                SelectableText(
+                  channel.providerOrPhone,
+                  style: theme.textTheme.bodyLarge?.copyWith(
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
-                if (channel.providerOrPhone.trim().isNotEmpty)
-                  IconButton(
-                    tooltip: 'Copy contact or account info',
-                    onPressed: onCopy,
-                    icon: const Icon(Icons.copy_rounded, size: 20),
-                  ),
               ],
-            ),
-            if (channel.providerOrPhone.trim().isNotEmpty) ...[
-              const SizedBox(height: 10),
-              SelectableText(
-                channel.providerOrPhone,
-                style: theme.textTheme.bodyLarge?.copyWith(
-                  fontWeight: FontWeight.w600,
+              if (channel.backupNote.trim().isNotEmpty) ...[
+                const SizedBox(height: 6),
+                Text(
+                  channel.backupNote,
+                  style: theme.textTheme.bodySmall,
                 ),
-              ),
+              ],
             ],
-            if (channel.backupNote.trim().isNotEmpty) ...[
-              const SizedBox(height: 6),
-              Text(
-                channel.backupNote,
-                style: theme.textTheme.bodySmall,
-              ),
-            ],
-          ],
+          ),
         ),
       ),
     );
